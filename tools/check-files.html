@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+  <title>X-T30 SD Lab · 文件校验</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color-scheme: light dark; }
+    body { margin: 0; }
+    main { max-width: 44rem; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.6; }
+    h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 1.25; }
+    form, section { padding: 1.25rem; border: 1px solid GrayText; border-radius: .5rem; }
+    section { margin-top: 1rem; }
+    label { font-weight: 600; }
+    input, button { display: block; margin-top: .8rem; font: inherit; max-width: 100%; }
+    button { padding: .3rem .8rem; }
+    li { margin: .6rem 0; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>X-T30 文件校验</h1>
+    <p>适用于第一代 X-T30、机身固件 2.01。选择一份或多份官方 <code>.DAT</code>，或一次选中同一套 <code>ffboot.bin</code> 和 <code>ffinit.bin</code>。</p>
+    <form id="checker">
+      <label for="files">选择本机文件</label>
+      <input id="files" type="file" accept=".dat,.bin" multiple required>
+      <button id="submit" type="submit">校验 SHA-256</button>
+    </form>
+    <section id="result" aria-live="polite" hidden>
+      <strong id="status"></strong>
+      <ul id="details"></ul>
+    </section>
+    <p>离线计算，文件留在本机。校验通过仅表示文件与研究记录匹配。</p>
+    <noscript>请启用 JavaScript，或按仓库文档用系统自带工具核对 SHA-256。</noscript>
+  </main>
+  <script>
+    "use strict";
+
+    const official = [
+      ["fwup0020.dat", 50119956, "68388ed62e4900955d0b617b90396262f01c32e3ea08ff1412025ae285435914", "X-T30 2.01"],
+      ["fwup0019.dat", 50136252, "9f2c75fd8a16a1d71b9218f6dbd3144b1f11820bcecd3a9608c8cda9f25f95a3", "X-T3 5.11"],
+      ["fwup0024.dat", 51278280, "853d273b5603d3a2b93493f0ebd6a762b0b4b6bdc70317777775ae5f8ed93bc5", "X-T4 2.12"],
+      ["fwup0037.dat", 110561516, "8a32087606b1ded920458042528054b3b0416fbb04873e6840cfde031abd0d79", "X-T30 III 1.10"],
+    ];
+    const fast = [
+      ["ffboot.bin", 29716480, "562a73fea51e1da7045bf6f9f728cd7bebb8decb94793dfd08ad5eaee751ab9f"],
+      ["ffinit.bin", 40808, "dfcfa28f6248f8b616a38ca786d0342c93a5b3094510f00987fdcfa346a0994b"],
+    ];
+    const standard = [
+      ["ffboot.bin", 63664128, "3b5b42f71148d1fb01baf6a808daa02cb06e96a143a8914da49547bf798f25e2"],
+      ["ffinit.bin", 40808, "0a8823e4e2e2ce9f9f75d46b0f96fc254caaea30170cb0ca7d85b20b03c4250d"],
+    ];
+    const known = [...official, ...fast, ...standard];
+    const maxSize = Math.max(...known.map(([, size]) => size));
+
+    function matches(entry, [name, size, digest]) {
+      return entry.name.toLowerCase() === name && entry.size === size && entry.digest === digest;
+    }
+
+    function classify(entries) {
+      const verified = official.filter(expected => entries.some(entry => matches(entry, expected)));
+      if (verified.length === entries.length) {
+        if (verified.length === official.length) return "四份官方输入全部匹配。";
+        const missing = official.filter(expected => !verified.includes(expected)).map(expected => expected[3]);
+        return `已匹配 ${verified.length} / ${official.length} 份官方输入。还没核对 ${missing.join("、")}。`;
+      }
+      if (entries.length === 2) {
+        for (const [label, pair] of [["快速日用版", fast], ["标准日用版", standard]]) {
+          if (pair.every(expected => entries.some(entry => matches(entry, expected)))) {
+            return `校验通过，两份文件同属${label}。`;
+          }
+        }
+      }
+      if (entries.some(entry => known.some(expected => matches(entry, expected)))) {
+        return "这组文件未通过校验。请检查文件名、版本、重复项或混用的启动文件。";
+      }
+      return "未匹配已知文件，请核对机型、版本、文件名和来源后再上机。";
+    }
+
+    const input = document.querySelector("#files");
+    const button = document.querySelector("#submit");
+    const result = document.querySelector("#result");
+    const status = document.querySelector("#status");
+    const details = document.querySelector("#details");
+
+    input.addEventListener("change", () => { result.hidden = true; });
+    document.querySelector("#checker").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const files = Array.from(input.files);
+      result.hidden = false;
+      details.replaceChildren();
+      if (!globalThis.crypto?.subtle) {
+        status.textContent = "浏览器无法执行校验，请使用文档里的系统命令。";
+        return;
+      }
+      if (!files.length || files.length > official.length || files.some(file => file.size > maxSize)) {
+        status.textContent = "请选择最多四份官方固件，或一对已知大小的实验启动文件。";
+        return;
+      }
+      input.disabled = button.disabled = true;
+      status.textContent = "正在校验…";
+      try {
+        const entries = [];
+        for (const file of files) {
+          const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", await file.arrayBuffer()));
+          const digest = Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("");
+          const entry = { name: file.name, size: file.size, digest };
+          entries.push(entry);
+          const label = known.some(expected => matches(entry, expected)) ? "已匹配" : "未匹配";
+          const item = document.createElement("li");
+          item.textContent = `${label} · ${file.name} · ${file.size.toLocaleString()} 字节 · ${digest}`;
+          details.append(item);
+        }
+        status.textContent = classify(entries);
+      } catch {
+        status.textContent = "读取失败，请重新选择本机文件后再试。";
+      } finally {
+        input.disabled = button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
