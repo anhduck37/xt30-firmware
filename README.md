@@ -40,13 +40,6 @@ Bạn **không cần biết lập trình**, chỉ cần làm đúng 4 bước sa
 
 ---
 
-## Quy ước đánh số phiên bản & Các bản đã phát hành
-
-Dự án sử dụng quy ước đánh số thống nhất **`v<Thế hệ>.<Bản cập nhật>`**:
-- **Số đầu (`1`, `2`, ...):** Thế hệ tính năng lớn.
-- **Số sau (`0`, `01`, `02`, ...):** Các bản bổ sung tính năng hoặc sửa lỗi trong thế hệ đó.
-- **Nguyên tắc tích lũy:** **Mỗi phiên bản mới luôn bao gồm toàn bộ tính năng của các phiên bản trước.** Bạn chỉ cần tải **bản mới nhất** là có đủ hết.
-
 ### Lịch sử phiên bản
 
 | Phiên bản | Tính năng chính | Trạng thái |
