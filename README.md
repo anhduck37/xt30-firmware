@@ -3,10 +3,11 @@
 Bản mod giúp máy ảnh **Fujifilm X-T30 đời 1 (Firmware gốc 2.01)** có thêm các giả lập màu phim mới, lưu được **WB Shift (R/B)** và **Color Chrome FX Blue** riêng cho từng công thức (`C1–C7`), chỉnh **Highlight/Shadow** bước `0.5`, và **Smooth Skin Effect** như các máy đời mới.
 
 > [!IMPORTANT]
-> **An toàn tuyệt đối cho máy ảnh:**
+> **An toàn cho máy ảnh:**
 > - Bản mod chạy qua thẻ nhớ (**SD-Boot**): chỉ nạp tạm vào RAM khi bật máy bằng thẻ nhớ mod, **không can thiệp bộ nhớ trong (NAND/ROM)** của máy ảnh.
 > - Tháo thẻ nhớ mod ra (hoặc dùng thẻ nhớ bình thường), máy ảnh sẽ quay về firmware gốc hoàn toàn như ban đầu.
 > - Chỉ dùng cho **X-T30 đời 1 đang ở Firmware 2.01**.
+> - Có thể xảy ra tình trạng treo máy phải tháo pin để tắt máy khiến mất các cài đặt trong máy, nên lưu lại cài đặt trước khi thực hiện.
 
 ---
 
@@ -30,13 +31,13 @@ Bạn **không cần biết lập trình**, chỉ cần làm đúng 4 bước sa
 
 ### Bước 4: Bật máy ảnh (SD-Boot)
 1. Cắm thẻ nhớ vừa chép vào máy ảnh X-T30.
-2. Thực hiện thao tác khởi động SD-Boot theo hướng dẫn tại [docs/USAGE.md](docs/USAGE.md).
-3. Máy lên nguồn là bạn đã có thể vào menu `I.Q.` và `EDIT/SAVE CUSTOM SETTING (C1–C7)` để sử dụng các tính năng mới.
+2. Thực hiện thao tác khởi động SD-Boot: giữ phím thùng rác + bánh răng ở mặt màn hình máy rồi gạt công tắc mở và thả tay ra.
+3. Máy sẽ mất 5s để lên nguồn, nếu không thực hiện thao tác giữ phím máy sẽ về bản firmware gốc.
 
 > [!TIP]
 > **Lưu ý khi dùng:**
-> - Nếu muốn tự động lưu lại cài đặt sau khi tắt máy, hãy bật máy bằng thẻ nhớ mod mỗi lần chụp.
-> - Nếu chẳng may gặp tình trạng máy bị đơ khi thử tính năng mới, chỉ cần **tháo pin ra lắp lại** là máy hoạt động bình thường.
+> - Sẽ có thể gặp tình trạng lỗi khiến máy bị lag, ccần **tháo pin ra lắp lại** là máy hoạt động bình thường nhưng sẽ mất hết setting của máy.
+> - Đảm bảo không có file nào với đuôi .DAT ở bên ngoài cùng của thẻ nhớ.
 
 ---
 
