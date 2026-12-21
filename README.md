@@ -28,7 +28,7 @@ Bạn **không cần biết lập trình**, chỉ cần làm đúng 4 bước sa
    - thư mục `RECIPES` (54 recipe)
 
 ### Bước 3: Chép vào thẻ nhớ
-- Chép **toàn bộ nội dung thư mục `CHEP-VAO-THE`** (`ffboot.bin`, `ffinit.bin` và thư mục `RECIPES`) vào **thư mục gốc** của thẻ nhớ SD (mở thẻ nhớ lên rồi dán thẳng vào ngoài cùng, **không** bỏ vào thư mục con `DCIM` hay thư mục khác).
+- Chép **toàn bộ nội dung (`ffboot.bin`, `ffinit.bin` và thư mục `RECIPES`) vào **thư mục gốc** của thẻ nhớ SD (mở thẻ nhớ lên rồi dán thẳng vào ngoài cùng, **không** bỏ vào thư mục con `DCIM` hay thư mục khác).
 - Hướng dẫn dùng LOAD RECIPE, nạp recipe vào `C1–C7`, Clarity, hạt lớn, thêm/xoá recipe: file `KHONG-CAN-CHEP-VAO-THE/HUONG-DAN.md` trong file zip.
 
 ### Bước 4: Bật máy ảnh (SD-Boot)
