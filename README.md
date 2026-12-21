@@ -20,8 +20,8 @@ Bạn **không cần biết lập trình**, chỉ cần làm đúng 4 bước sa
 - Một **thẻ nhớ SD phụ** đã định dạng **FAT32** (nên sao lưu ảnh cũ trước khi làm).
 
 ### Bước 2: Tải file bản mới nhất
-1. Vào mục **Releases** ở cột bên phải của trang GitHub này (hoặc bấm vào phiên bản mới nhất **`v2.03`**).
-2. Tải file nén **`XT30-v2.03.zip`** về máy tính hoặc điện thoại.
+1. Vào mục **Releases** ở cột bên phải của trang GitHub này (hoặc bấm vào phiên bản mới nhất **`v3.0`**).
+2. Tải file nén **`XT30-v3.0.zip`** về máy tính hoặc điện thoại.
 3. Giải nén file `.zip`, trong thư mục **`CHEP-VAO-THE`** có:
    - `ffboot.bin`
    - `ffinit.bin`
@@ -48,7 +48,7 @@ Bạn **không cần biết lập trình**, chỉ cần làm đúng 4 bước sa
 
 | Phiên bản | Tính năng chính | Trạng thái |
 |---|---|---|
-| **`v2.03`** *(Mới nhất)* | **+ LOAD RECIPE** trong `I.Q.`: 54 recipe có sẵn (bộ FujiMod) + đọc thư mục `RECIPES` trên thẻ (tự thêm/xoá file `.JSN`, tối đa 64, tên đầy đủ).<br>**+ Nạp recipe vào `C1–C7`**: dòng `LOAD RECIPE` trong `EDIT/SAVE CUSTOM SETTING`, lưu bằng `SAVE CHANGES? → OK`, ô **tự đổi tên** theo recipe.<br>**+ CLARITY (`−5 … +5`)** trong `I.Q.` và `C1–C7` (bộ lọc phần mềm, thay cho Smooth Skin).<br>**+ Hạt lớn** trong `GRAIN EFFECT`: `STRONG/WEAK × LARGE/SMALL`, phần cứng, thông số X-T4 (theo xt3-cfw).<br>**− Bỏ Smooth Skin Effect.** | Đã kiểm chứng trên máy thật |
+| **`v3.0`** *(Mới nhất)* | **+ LOAD RECIPE** trong `I.Q.`: 54 recipe có sẵn (bộ FujiMod) + đọc thư mục `RECIPES` trên thẻ (tự thêm/xoá file `.JSN`, tối đa 64, tên đầy đủ).<br>**+ Nạp recipe vào `C1–C7`**: dòng `LOAD RECIPE` trong `EDIT/SAVE CUSTOM SETTING`, lưu bằng `SAVE CHANGES? → OK`, ô **tự đổi tên** theo recipe.<br>**+ CLARITY (`−5 … +5`)** trong `I.Q.` và `C1–C7` (bộ lọc phần mềm, thay cho Smooth Skin).<br>**+ Hạt lớn** trong `GRAIN EFFECT`: `STRONG/WEAK × LARGE/SMALL`, phần cứng, thông số X-T4 (theo xt3-cfw).<br>**− Bỏ Smooth Skin Effect.** | Đã kiểm chứng trên máy thật |
 | **`v2.02`** | **+ Smooth Skin Effect (`OFF / WEAK / STRONG`)**<br>• Làm mịn da tự nhiên, giữ nét tóc/mắt/lông mày và màu sắc gốc.<br>• Có sẵn trong `I.Q.` và lưu riêng theo từng Recipe `C1–C7`.<br>• Hỗ trợ cả chụp JPEG trực tiếp và RAW Conversion. | Đã kiểm chứng trên máy thật |
 | **`v2.01`** | **+ Bước nhảy `0.5` cho Highlight & Shadow Tone (`-2.0` đến `+4.0`, 13 mức)**<br>• Hoạt động đồng bộ ở `I.Q.`, `Q` Menu (có icon `.5`), `C1–C7`, EXIF và RAW Conversion. | Đã kiểm chứng trên máy thật |
 | **`v1.0`** | **+ Hoàn thiện lưu Film Recipe (`C1–C7`)**<br>• Lưu riêng **WB Mode + WB Shift (R/B)** cho từng slot `C1–C7` (đủ 14 chế độ WB).<br>• Mở khóa bảng chỉnh **2D WB Shift (R/B)** ngay bên trong `EDIT/SAVE CUSTOM SETTING`.<br>• Thêm **Color Chrome FX Blue** vào `EDIT/SAVE CUSTOM SETTING` và sửa lỗi gạt trái bị nhảy menu. | Đã kiểm chứng trên máy thật |
